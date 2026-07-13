@@ -350,14 +350,19 @@ for (const supportedVersion of mineflayer.testedVersions) {
           await once(bot, 'chunkColumnLoad')
 
           // --- Test 1: Absolute Position ---
+          // 1.21.2+ carries dx/dy/dz velocity fields; an absolute teleport
+          // sends zero velocity with the delta flags clear
           const absolutePositionPacket = {
             x: 1.5,
             y: 80,
             z: 1.5,
+            dx: 0,
+            dy: 0,
+            dz: 0,
             pitch: 0,
             yaw: 0,
             teleportId: 1,
-            flags: bot.supportFeature('positionPacketHasBitflags') ? { x: false, y: false, z: false, yaw: false, pitch: false } : 0
+            flags: bot.supportFeature('positionPacketHasBitflags') ? { x: false, y: false, z: false, yaw: false, pitch: false, dx: false, dy: false, dz: false, yawDelta: false } : 0
           }
 
           bot.entity.velocity.y = -1.0 // Give bot some velocity
@@ -371,14 +376,19 @@ for (const supportedVersion of mineflayer.testedVersions) {
           assert.deepStrictEqual(bot.entity.position, vec3(1.5, 80, 1.5), 'Position should be set absolutely')
 
           // --- Test 2: Relative Position ---
+          // vanilla relative teleports set the delta flags too, meaning
+          // "add these (zero) deltas to the current velocity", preserving it
           const relativePositionPacket = {
             x: 1.0,
             y: -2.0,
             z: 0.5,
+            dx: 0,
+            dy: 0,
+            dz: 0,
             pitch: 0,
             yaw: 0,
             teleportId: 2,
-            flags: bot.supportFeature('positionPacketHasBitflags') ? { x: true, y: true, z: true, yaw: false, pitch: false } : 7
+            flags: bot.supportFeature('positionPacketHasBitflags') ? { x: true, y: true, z: true, yaw: false, pitch: false, dx: true, dy: true, dz: true, yawDelta: false } : 7
           }
 
           // Set a known velocity *before* the relative update
