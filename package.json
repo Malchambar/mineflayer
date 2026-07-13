@@ -10,7 +10,11 @@
     "pretest": "npm run lint",
     "lint": "standard && standard-markdown",
     "fix": "standard --fix && standard-markdown --fix",
-    "prepublishOnly": "cp docs/README.md README.md"
+    "prepublishOnly": "cp docs/README.md README.md",
+    "postinstall": "node local-26x/install.js",
+    "26x:install": "node local-26x/install.js",
+    "26x:verify": "node local-26x/install.js --verify",
+    "26x:test": "node local-26x/test/run.js"
   },
   "repository": {
     "type": "git",
@@ -40,6 +44,11 @@
     "typed-emitter": "^1.0.0",
     "uuid-1345": "^1.0.2",
     "vec3": "^0.1.7"
+  },
+  "standard": {
+    "ignore": [
+      "local-26x/**"
+    ]
   },
   "devDependencies": {
     "@types/node": "^25.2.1",
