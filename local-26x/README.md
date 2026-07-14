@@ -130,6 +130,20 @@ npm ci                                # where a lockfile exists (e.g. minecraft-
 
 To keep a tree unpatched in mineflayer, run `npm install --ignore-scripts`.
 
+### DEP0040 / whatwg-url override
+
+mineflayer's `package.json` overrides node-fetch@2's `whatwg-url` to `^14.2.0`
+so nothing loads Node's deprecated built-in `punycode` (the DEP0040 warning at
+every bot startup). An *incremental* `npm install` has been seen ignoring the
+override and leaving a stale `whatwg-url@5` + `tr46@0.0.3` nested under
+`node_modules/node-fetch/node_modules/`. `--verify` detects this (it resolves
+whatwg-url from node-fetch's own directory and rejects bare built-in punycode
+imports); if it reports stale resolution, restore deterministically with:
+
+```bash
+rm -rf node_modules && npm install
+```
+
 ## What the installer patches
 
 | Package | Patch |

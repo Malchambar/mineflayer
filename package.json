@@ -50,6 +50,11 @@
       "local-26x/**"
     ]
   },
+  "overrides": {
+    "node-fetch@2": {
+      "whatwg-url": "^14.2.0"
+    }
+  },
   "devDependencies": {
     "@types/node": "^25.2.1",
     "doctoc": "^2.0.1",

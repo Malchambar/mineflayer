@@ -504,6 +504,64 @@ function verifyPchunk (tree, problems) {
   return true
 }
 
+// ---------------------------------------------------------------- whatwg-url (DEP0040)
+
+// node-fetch@2 (via minecraft-protocol) historically pulled whatwg-url@5 +
+// tr46@0.0.3, which require() Node's deprecated built-in punycode and trip
+// DEP0040 on every bot startup. The fork's package.json overrides
+// node-fetch@2's whatwg-url to ^14.2.0, whose tr46 uses the userland package
+// (require('punycode/')). npm enforces the override on install; this check
+// only guards against the overrides block being lost (e.g. in an upstream
+// merge), which would silently bring the warning back.
+const WHATWG_URL_OK = /^14\.2\./
+const BUILTIN_PUNYCODE_IMPORT = /require\((["'])punycode\1\)/
+
+function jsFilesUnder (dir) {
+  const out = []
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules') continue
+    const p = path.join(dir, entry.name)
+    if (entry.isDirectory()) out.push(...jsFilesUnder(p))
+    else if (entry.name.endsWith('.js')) out.push(p)
+  }
+  return out
+}
+
+function verifyWhatwgUrl (tree, problems) {
+  // Resolve from node-fetch's perspective: a stale copy nested under
+  // node-fetch/node_modules/ beats a hoisted one, and npm's incremental
+  // reify has been seen leaving exactly that behind despite the override.
+  const nodeFetchDir = path.join(tree, 'node-fetch')
+  if (!fs.existsSync(nodeFetchDir)) return null // fine — resolved from another tree
+  let urlDir
+  try {
+    urlDir = path.dirname(require.resolve('whatwg-url/package.json', { paths: [nodeFetchDir] }))
+  } catch (e) {
+    problems.push(`node-fetch is installed but whatwg-url is not resolvable from it: ${e.message.split('\n')[0]}`)
+    return null
+  }
+  const version = readJson(path.join(urlDir, 'package.json')).version
+  if (!WHATWG_URL_OK.test(version)) {
+    problems.push(`whatwg-url is ${version}, expected 14.2.x (node-fetch@2 override lost? DEP0040 punycode warning returns)`)
+  }
+  // tr46 must be the copy whatwg-url actually loads, nested or hoisted
+  let tr46Dir
+  try {
+    tr46Dir = path.dirname(require.resolve('tr46/package.json', { paths: [urlDir] }))
+  } catch (e) {
+    problems.push(`tr46 is not resolvable from whatwg-url: ${e.message}`)
+    return null
+  }
+  for (const dir of [urlDir, tr46Dir]) {
+    for (const file of jsFilesUnder(dir)) {
+      if (BUILTIN_PUNYCODE_IMPORT.test(fs.readFileSync(file, 'utf8'))) {
+        problems.push(`${path.relative(tree, file)} imports Node's deprecated built-in punycode (DEP0040 returns)`)
+      }
+    }
+  }
+  return true
+}
+
 // ---------------------------------------------------------------- drivers
 
 function verifyTree (tree) {
@@ -531,6 +589,7 @@ function verifyTree (tree) {
   verifyMinecraftProtocol(tree, problems)
   verifyPhysics(tree, problems)
   verifyPchunk(tree, problems)
+  verifyWhatwgUrl(tree, problems)
 
   if (problems.length) {
     console.log('  NOT READY for 26.1/26.2:')
