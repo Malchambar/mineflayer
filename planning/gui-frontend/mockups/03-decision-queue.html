@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Console — Decision Queue (mockup, v3 concept)</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<div class="mock-banner">STATIC MOCKUP — non-functional · v3 CONCEPT PREVIEW (furthest-future screen) — see <a href="../04-llm-integration.md">04-llm-integration.md</a></div>
+
+<header class="topbar">
+  <span class="app-name">Fleet Console <span class="codename">(codename)</span></span>
+  <span class="chip"><span class="dot dot-good"></span>localhost:25565 · Local Paper 1.21.11 Test Server · Paper 1.21.11 · proto 774 · players 2/20</span>
+  <nav>
+    <a href="01-fleet-overview.html">Fleet</a>
+    <a href="02-bot-detail.html">HelperBot</a>
+    <a class="active" href="03-decision-queue.html">Decisions <span class="badge">2</span></a>
+  </nav>
+</header>
+
+<main>
+  <h1>Decision queue</h1>
+  <p class="subtitle">2 pending · LLM proposes, deterministic code executes, a human approves. Expiry never auto-approves.</p>
+
+  <div class="dq-layout">
+    <div>
+
+      <!-- Proposal 1: ambiguity resolution (the v3 launch feature) -->
+      <div class="proposal">
+        <div class="head">
+          <span class="id">dq-107</span>
+          <span class="title">HelperBot · ambiguous command</span>
+          <span class="chip"><span class="dot dot-warning"></span>proposed</span>
+          <span class="countdown">expires in 0:45</span>
+        </div>
+        <div class="body kv">
+          <dl>
+            <dt>input</dt><dd>"go to the village" <span style="color:var(--ink-muted)">(source gui:session-1 — not a catalog match)</span></dd>
+            <dt>proposal</dt><dd><strong style="color:var(--ink)">navigate.to</strong> { "x": -89, "y": 64, "z": 120 }</dd>
+            <dt>rationale</dt><dd>nearest village feature: White Bed at 15.3 m (perception.blocks.village, snapshot seq 4185)</dd>
+            <dt>confidence</dt><dd><span class="confidence"><span class="bar"><span style="width:82%"></span></span> 0.82</span></dd>
+          </dl>
+        </div>
+        <div class="actions">
+          <button class="btn btn-approve">Approve</button>
+          <button class="btn btn-reject">Reject</button>
+          <button class="btn">Edit args <span class="future-tag">needs structured-arg catalog</span></button>
+        </div>
+      </div>
+
+      <!-- Proposal 2: proactive (far future, honestly tagged) -->
+      <div class="proposal" style="border-left-color:var(--border)">
+        <div class="head">
+          <span class="id">dq-108</span>
+          <span class="title">HelperBot2 · proactive proposal</span>
+          <span class="future-tag">far future — requires capability catalog + goal source (not yet built)</span>
+        </div>
+        <div class="body kv">
+          <dl>
+            <dt>goal</dt><dd>"keep wood stocked" <span style="color:var(--ink-muted)">(standing goal — concept only)</span></dd>
+            <dt>proposal</dt><dd><strong style="color:var(--ink)">collect.wood</strong> { "count": 16 }</dd>
+            <dt>rationale</dt><dd>trees: 3× Oak Log + 2× Oak Leaves within 24 blocks (perception.blocks.summary.trees); inventory wood: 2</dd>
+            <dt>confidence</dt><dd><span class="confidence"><span class="bar"><span style="width:64%"></span></span> 0.64</span></dd>
+          </dl>
+        </div>
+        <div class="actions">
+          <button class="btn btn-approve">Approve</button>
+          <button class="btn btn-reject">Reject</button>
+        </div>
+      </div>
+
+      <h2>Audit log</h2>
+      <div class="panel">
+        <div class="audit-row">18:31:20 · dq-106 · HelperBot · "come" → come here · <span class="outcome outcome-success">approved</span> by Malchambar · executed → success (6.1 s)</div>
+        <div class="audit-row">18:14:02 · dq-105 · HelperBot2 · "dig down" → <span style="color:var(--ink-muted)">no catalog match above threshold</span> · <span class="outcome outcome-error">rejected</span> by Malchambar</div>
+        <div class="audit-row">17:58:47 · dq-104 · HelperBot · "follow" → follow me · <span class="outcome outcome-neutral">expired</span> (no operator action, nothing executed)</div>
+      </div>
+
+    </div>
+
+    <aside>
+      <div class="panel safety">
+        <h2 style="margin-top:0">Safety boundaries</h2>
+        <ol>
+          <li><strong style="color:var(--ink)">LLM output is data, never code.</strong> A proposal names a catalog capability with typed, bounded args; anything else is auto-rejected before reaching this queue.</li>
+          <li><strong style="color:var(--ink)">The catalog is closed.</strong> Out-of-catalog capabilities or out-of-bounds args are rejected by the capability manager even after human approval.</li>
+          <li><strong style="color:var(--ink)">Every decision is audited</strong> — proposal, operator, verdict, and execution outcome land in the event stream tagged <code style="font-family:var(--mono)">llm:&lt;proposalId&gt;</code>.</li>
+        </ol>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <h2 style="margin-top:0">Approval policy <span class="future-tag">option, not decided</span></h2>
+        <div class="kv">
+          <dl>
+            <dt>read-only</dt><dd>scan, what do you see, where are you — <em>could</em> be pre-approved</dd>
+            <dt>movement</dt><dd>always gated through this queue</dd>
+            <dt>memory writes</dt><dd>always gated</dd>
+          </dl>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="page-foot">
+  Mockup 3 of 3 · <a href="01-fleet-overview.html">← Fleet overview</a> · <a href="02-bot-detail.html">← Bot detail</a> · design: <a href="../04-llm-integration.md">04-llm-integration.md</a>
+</footer>
+
+</body>
+</html>

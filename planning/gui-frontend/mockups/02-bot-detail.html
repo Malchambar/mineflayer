@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Console — HelperBot (mockup)</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<div class="mock-banner">STATIC MOCKUP — non-functional (tabs switch, nothing else) — see <a href="../03-ui-design.md">03-ui-design.md</a></div>
+
+<header class="topbar">
+  <span class="app-name">Fleet Console <span class="codename">(codename)</span></span>
+  <span class="chip"><span class="dot dot-good"></span>localhost:25565 · Local Paper 1.21.11 Test Server · Paper 1.21.11 · proto 774 · players 2/20</span>
+  <nav>
+    <a href="01-fleet-overview.html">Fleet</a>
+    <a class="active" href="02-bot-detail.html">HelperBot</a>
+    <a href="03-decision-queue.html">Decisions <span class="badge">2</span></a>
+  </nav>
+</header>
+
+<main>
+  <h1>HelperBot <span class="state-pill state-ready" style="vertical-align:middle"><span class="dot dot-good"></span>ready</span></h1>
+  <p class="subtitle" style="font-family:var(--mono)">
+    target localhost:25565 · remote ::1:25565 · Minecraft 1.21.11 (auto-detected) · proto 774 · Server: Paper · MOTD: Local Paper 1.21.11 Test Server
+    &nbsp;·&nbsp; (-124.5, 64.0, 88.3) · ❤ 20 · 🍗 18
+  </p>
+
+  <div class="tabs">
+    <button class="active" data-tab="perception">Perception</button>
+    <button data-tab="console">Console</button>
+    <button data-tab="viewer">Viewer</button>
+    <button data-tab="events">Events</button>
+  </div>
+
+  <!-- ============================== Perception ============================== -->
+  <section class="tabpane active" id="tab-perception">
+    <div class="two-col">
+      <div class="panel">
+        <div class="perc-section">
+          <h3>Self</h3>
+          <div class="perc-row">(-124.5, 64.0, 88.3) · health 20 · food 18</div>
+        </div>
+        <div class="perc-section">
+          <h3>Players (1)</h3>
+          <div class="perc-row">Malchambar <span class="dist">— 6.2 m</span></div>
+        </div>
+        <div class="perc-section">
+          <h3>Mobs (4) <span class="dist" style="font-weight:400">— 3× zombie, 1× creeper</span></h3>
+          <div class="perc-row">Zombie <span class="dist">— 11.4 m</span></div>
+          <div class="perc-row">Creeper <span class="dist">— 14.9 m</span></div>
+          <div class="perc-row">Zombie <span class="dist">— 18.0 m</span></div>
+        </div>
+        <div class="perc-section">
+          <h3>Blocks by category</h3>
+          <div class="perc-row">trees <span class="dist">— 5 (nearest: Oak Log, 7.1 m)</span></div>
+          <div class="perc-row">water <span class="dist">— 3 (nearest 9.8 m)</span></div>
+          <div class="perc-row">village features <span class="dist">— 2 (nearest: White Bed, 15.3 m)</span></div>
+          <div class="perc-row">workstations <span class="dist">— 1 (Crafting Table, 16.0 m)</span></div>
+          <div class="perc-row">storage <span class="dist">— 1 (Chest, 16.2 m)</span></div>
+          <div class="perc-row">ores <span class="dist">— 0</span> · lava <span class="dist">— 0</span></div>
+        </div>
+        <div class="perc-section">
+          <h3>Terrain flags</h3>
+          <div class="flag-chips">
+            <span class="chip"><span class="dot dot-good"></span>hasWater</span>
+            <span class="chip"><span class="dot dot-good"></span>hasTrees</span>
+            <span class="chip"><span class="dot dot-good"></span>hasVillageFeatures</span>
+            <span class="chip"><span class="dot dot-neutral"></span>hasOres: false</span>
+            <span class="chip"><span class="dot dot-neutral"></span>hasLava: false</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="color:var(--ink);font-size:13px;margin-bottom:8px">Raw snapshot (schema v1) — the future LLM input</h3>
+<pre class="json">{
+  "schemaVersion": 1,
+  "self": {
+    "position": { "x": -124.5, "y": 64.0, "z": 88.3 },
+    "health": 20,
+    "food": 18
+  },
+  "entities": {
+    "players": [
+      { "name": "Malchambar", "type": "player",
+        "username": "Malchambar", "distance": 6.2 }
+    ],
+    "mobs": [
+      { "name": "Zombie", "type": "zombie", "username": null, "distance": 11.4 },
+      { "name": "Creeper", "type": "creeper", "username": null, "distance": 14.9 },
+      { "name": "Zombie", "type": "zombie", "username": null, "distance": 18.0 }
+    ],
+    "droppedItems": [],
+    "summary": {
+      "mobs": [ { "name": "Creeper", "count": 1 }, { "name": "Zombie", "count": 2 } ],
+      "droppedItems": []
+    }
+  },
+  "blocks": {
+    "nearby": [
+      { "id": "oak_log", "name": "Oak Log", "distance": 7.1,
+        "position": { "x": -119.0, "y": 64.0, "z": 92.0 } },
+      { "id": "water", "name": "Water", "distance": 9.8,
+        "position": { "x": -131.0, "y": 63.0, "z": 94.0 } },
+      { "id": "white_bed", "name": "White Bed", "distance": 15.3,
+        "position": { "x": -110.0, "y": 64.0, "z": 79.0 } }
+    ],
+    "trees": [ "… 5 entries" ],
+    "water": [ "… 3 entries" ],
+    "lava": [],
+    "ores": [],
+    "village": [ "… 2 entries" ],
+    "workstations": [ "… 1 entry" ],
+    "storage": [ "… 1 entry" ],
+    "summary": { "trees": [ { "name": "Oak Log", "count": 3 },
+                            { "name": "Oak Leaves", "count": 2 } ] }
+  },
+  "terrain": {
+    "hasWater": true, "hasLava": false, "hasTrees": true,
+    "hasOres": false, "hasVillageFeatures": true
+  }
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Console ============================== -->
+  <section class="tabpane" id="tab-console">
+    <div class="panel">
+      <h2 style="margin-top:0">Command catalog</h2>
+      <div class="cmd-grid">
+        <button class="cmd-btn">hello</button>
+        <button class="cmd-btn">where are you</button>
+        <button class="cmd-btn">come here</button>
+        <button class="cmd-btn">follow me</button>
+        <button class="cmd-btn">scan</button>
+        <button class="cmd-btn">what do you see</button>
+        <button class="cmd-btn">look at me</button>
+        <button class="cmd-btn">stop</button>
+        <button class="cmd-btn">list memories</button>
+      </div>
+      <div class="cmd-grid">
+        <span class="cmd-param"><button class="cmd-btn">remember</button><input placeholder="&lt;name&gt;"></span>
+        <span class="cmd-param"><button class="cmd-btn">where is</button><input placeholder="&lt;name&gt;"></span>
+        <span class="cmd-param"><button class="cmd-btn">forget</button><input placeholder="&lt;name&gt;"></span>
+      </div>
+      <div class="free-text">
+        <input placeholder="type a command…">
+        <button class="btn">Send</button>
+      </div>
+      <div class="helper">Catalog matches only — unknown input is rejected. Fuzzy/natural-language input is deliberately a v3 LLM feature (see <a href="03-decision-queue.html" style="color:var(--ink-2)">decision queue</a>).</div>
+
+      <h2>Scrollback</h2>
+      <div class="scrollback">
+        <div><span class="src">gui:session-1 →</span> come here <span style="color:var(--ink-muted)">(c-290)</span></div>
+        <div>command.outcome c-290 → <span class="outcome outcome-success">success</span> <span style="color:var(--ink-muted)">(7.8 s)</span></div>
+        <div><span class="src-chat">chat:Malchambar →</span> what do you see</div>
+        <div class="bot-say">HelperBot: I see 1 player (Malchambar, 6.2m), 3 mobs nearby, trees and water within 24 blocks.</div>
+        <div><span class="src-chat">chat:Malchambar →</span> remember wheat farm</div>
+        <div class="bot-say">HelperBot: I'll remember 'wheat farm' at (-140.0, 64.0, 102.5).</div>
+        <div><span class="src">gui:session-1 →</span> follow me</div>
+        <div>command.outcome c-291 → <span class="outcome outcome-neutral">cancelled</span> <span style="color:var(--ink-muted)">(operator sent stop)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Viewer ============================== -->
+  <section class="tabpane" id="tab-viewer">
+    <div class="viewer-box">
+      <div>prismarine-viewer iframe — port 3007</div>
+      <div>pending v1 spike — supported-version ceiling unverified for 1.21.11</div>
+      <div>fallback: 2D top-down canvas from perception data — see <a href="../05-feasibility.md" style="color:var(--ink-muted)">05-feasibility.md (R1)</a></div>
+    </div>
+  </section>
+
+  <!-- ============================== Events ============================== -->
+  <section class="tabpane" id="tab-events">
+    <div class="panel event-table">
+      <div class="filter-pills">
+        <span class="chip on">all</span>
+        <span class="chip">status</span>
+        <span class="chip">chat.in</span>
+        <span class="chip">chat.out</span>
+        <span class="chip">command.dispatched</span>
+        <span class="chip">command.outcome</span>
+        <span class="chip">perception.snapshot</span>
+        <span class="chip">log</span>
+      </div>
+      <table>
+        <tr><th>ts</th><th>seq</th><th>type</th><th>payload</th></tr>
+        <tr><td class="ts">18:43:58</td><td class="ts">4187</td><td class="type">chat.out</td><td class="payload">"I remember 'wheat farm' at (-140.0, 64.0, 102.5)."</td></tr>
+        <tr><td class="ts">18:43:55</td><td class="ts">4186</td><td class="type">chat.in</td><td class="payload">{"from":"Malchambar","message":"where is wheat farm"}</td></tr>
+        <tr><td class="ts">18:43:54</td><td class="ts">4185</td><td class="type">perception.snapshot</td><td class="payload">{"seq":4185,"players":1,"mobs":3,"terrain":{"hasTrees":true,…}}</td></tr>
+        <tr><td class="ts">18:43:41</td><td class="ts">4184</td><td class="type">command.outcome</td><td class="payload">{"commandId":"c-290","command":"come here","outcome":"success","elapsedMs":7800}</td></tr>
+        <tr><td class="ts">18:43:37</td><td class="ts">4183</td><td class="type">log</td><td class="payload">approaching path status: success</td></tr>
+        <tr><td class="ts">18:43:35</td><td class="ts">4182</td><td class="type">log</td><td class="payload">approaching path status: partial</td></tr>
+        <tr><td class="ts">18:43:33</td><td class="ts">4181</td><td class="type">command.dispatched</td><td class="payload">{"commandId":"c-290","command":"come here","source":"gui:session-1"}</td></tr>
+        <tr><td class="ts">18:43:30</td><td class="ts">4180</td><td class="type">perception.snapshot</td><td class="payload">{"seq":4180,"players":1,"mobs":4,…}</td></tr>
+        <tr><td class="ts">18:42:11</td><td class="ts">4179</td><td class="type">command.outcome</td><td class="payload">{"commandId":"c-289","command":"follow me","outcome":"cancelled"}</td></tr>
+        <tr><td class="ts">18:41:02</td><td class="ts">4178</td><td class="type">status</td><td class="payload">{"state":"ready","brand":"Paper","protocol":774}</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="page-foot">
+  Mockup 2 of 3 · <a href="01-fleet-overview.html">← Fleet overview</a> · <a href="03-decision-queue.html">Decision queue →</a> · design: <a href="../03-ui-design.md">03-ui-design.md</a>
+</footer>
+
+<script>
+// The ONLY scripted behavior in these mockups: tab switching.
+document.querySelectorAll('.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'))
+    document.querySelectorAll('.tabpane').forEach(p => p.classList.remove('active'))
+    btn.classList.add('active')
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active')
+  })
+})
+</script>
+
+</body>
+</html>

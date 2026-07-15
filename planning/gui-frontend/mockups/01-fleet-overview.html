@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Console — Fleet Overview (mockup)</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<div class="mock-banner">STATIC MOCKUP — non-functional — see <a href="../03-ui-design.md">03-ui-design.md</a></div>
+
+<header class="topbar">
+  <span class="app-name">Fleet Console <span class="codename">(codename)</span></span>
+  <span class="chip"><span class="dot dot-good"></span>localhost:25565 · Local Paper 1.21.11 Test Server · Paper 1.21.11 · proto 774 · players 2/20</span>
+  <nav>
+    <a class="active" href="01-fleet-overview.html">Fleet</a>
+    <a href="02-bot-detail.html">HelperBot</a>
+    <a href="03-decision-queue.html">Decisions <span class="badge">2</span></a>
+  </nav>
+</header>
+
+<main>
+  <h1>Fleet</h1>
+  <p class="subtitle">3 bots configured · 2 connected · 1 disconnected</p>
+
+  <div class="card-grid">
+
+    <div class="bot-card">
+      <div class="head">
+        <span class="name"><a href="02-bot-detail.html">HelperBot</a></span>
+        <span class="state state-pill state-ready"><span class="dot dot-good"></span>ready</span>
+      </div>
+      <div class="meta">localhost:25565 · 1.21.11 (auto-detected) · proto 774 · Paper</div>
+      <div class="vitals">(-124.5, 64.0, 88.3) &nbsp; ❤ 20 &nbsp; 🍗 18</div>
+      <div class="last-event">18:42:11 command.outcome — follow me → <span class="outcome outcome-neutral">cancelled</span> (source chat:Malchambar)</div>
+    </div>
+
+    <div class="bot-card">
+      <div class="head">
+        <span class="name"><a href="02-bot-detail.html">HelperBot2</a></span>
+        <span class="state state-pill state-executing"><span class="dot dot-info"></span>executing</span>
+      </div>
+      <div class="meta">localhost:25565 · 1.21.11 (auto-detected) · proto 774 · Paper</div>
+      <div class="vitals">(-98.2, 65.0, 71.6) &nbsp; ❤ 20 &nbsp; 🍗 20</div>
+      <div>
+        <div class="meta" style="margin-bottom:4px">come here — in progress · 4.2&thinsp;s / 30&thinsp;s budget</div>
+        <div class="progress"><span style="width:14%"></span></div>
+      </div>
+      <div class="last-event">18:44:03 command.dispatched — come here (source gui:session-1)</div>
+    </div>
+
+    <div class="bot-card">
+      <div class="head">
+        <span class="name">ScoutBot</span>
+        <span class="flag">26.x compat test</span>
+        <span class="state state-pill state-disconnected"><span class="dot dot-critical"></span>disconnected</span>
+      </div>
+      <div class="meta">localhost:25704 · 26.2 (requested) · proto 776</div>
+      <div class="vitals" style="color:var(--critical)">connection refused — no server listening at localhost:25704</div>
+      <div class="last-event">
+        18:39:52 status — ended (session never spawned)
+        &nbsp;·&nbsp; <button class="btn" style="padding:2px 10px;font-size:11.5px">Reconnect</button>
+      </div>
+    </div>
+
+    <div class="bot-card ghost">
+      <div>＋ Add bot</div>
+      <div class="meta">name · host:port · version (auto) · operators</div>
+    </div>
+
+  </div>
+
+  <section class="ticker">
+    <h2>Fleet events</h2>
+    <div class="panel event-table">
+      <table>
+        <tr><td class="ts">18:44:07</td><td class="bot">helperbot2</td><td class="type">log</td><td class="payload">approaching path status: partial</td></tr>
+        <tr><td class="ts">18:44:03</td><td class="bot">helperbot2</td><td class="type">command.dispatched</td><td class="payload">{"commandId":"c-291","command":"come here","source":"gui:session-1"}</td></tr>
+        <tr><td class="ts">18:43:58</td><td class="bot">helperbot</td><td class="type">chat.out</td><td class="payload">"I remember 'wheat farm' at (-140.0, 64.0, 102.5)."</td></tr>
+        <tr><td class="ts">18:43:55</td><td class="bot">helperbot</td><td class="type">chat.in</td><td class="payload">Malchambar: "where is wheat farm"</td></tr>
+        <tr><td class="ts">18:39:52</td><td class="bot">scoutbot</td><td class="type">status</td><td class="payload">{"state":"ended","reason":"ECONNREFUSED"}</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="page-foot">
+  Mockup 1 of 3 · <a href="02-bot-detail.html">Bot detail →</a> · <a href="03-decision-queue.html">Decision queue →</a> · design: <a href="../03-ui-design.md">03-ui-design.md</a>
+</footer>
+
+</body>
+</html>
