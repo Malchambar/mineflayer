@@ -11,3 +11,6 @@ test/server_*
 .DS_Store
 launcher_accounts.json
 data
+# local 26.1/26.2 datasets are tracked deliberately (see local-26x/README.md);
+# the bare `data` rule above would otherwise swallow them
+!local-26x/data/
